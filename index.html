@@ -266,13 +266,17 @@
   .out-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px}
   @media (min-width:880px){.out-grid{grid-template-columns:1fr 1fr}}
   .out-label{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-bottom:3px}
-  textarea.script{width:100%;min-height:190px;background:var(--code-bg);color:var(--code-text);border:1px solid var(--code-line);border-radius:6px;padding:8px;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.72rem;line-height:1.45;white-space:pre;overflow:auto}
+  textarea.script{width:100%;min-height:190px;background:var(--code-bg);color:var(--code-text);border:1px solid var(--code-line);border-radius:6px;padding:8px;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.72rem;line-height:1.45;white-space:pre;overflow:auto;overflow-wrap:normal;word-wrap:normal;word-break:normal}
   .out-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
   .gen-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
   .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(14px);background:var(--text);color:var(--bg);padding:7px 15px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:92vw;text-align:center;font-size:.88rem}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .kbd{font-family:ui-monospace,Consolas,monospace;font-size:.85em;background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
   .footer-note{color:var(--faint);font-size:.8rem;text-align:center}
+  .copyright-footer{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);color:var(--faint);font-size:.72rem;line-height:1.55;text-align:center}
+  .copyright-footer p{margin:0 0 6px}
+  .copyright-footer p:last-child{margin-bottom:0}
+  .copyright-footer a{color:inherit;text-decoration:underline}
   .trial-bar{margin:0 0 8px;font-size:.84rem;font-weight:700;color:var(--muted)}
   .trial-note{font-size:.8rem;font-weight:700;color:var(--muted)}
   .trial-lock{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);border-radius:7px;padding:10px 12px;margin-bottom:10px;font-size:.9rem}
@@ -417,6 +421,11 @@
   </div><!-- /deleteView -->
 
   <p class="footer-note">Multi RET cmedit create &amp; delete, field-script pattern. Each RET set builds from its own antenna row (AntennaUnit / AntennaSubunits / iuantSectorId). Delete per RET set: retsubunitref=&lt;null&gt; per subunit on that set's AntennaUnit → delete that set's RetSubUnits → delete its AntennaNearUnit. AntennaUnit / AntennaSubunits are not deleted. Type is per sector per RET set: Multi (iuantDeviceType=17, per-set builds with RetSubUnits 1–N) or Single (iuantDeviceType=1 — the set builds from its own Single RET table: up to 6 single RETs, each on its own AntennaUnit, numbered from that set's starting AntennaUnit chosen in the Antenna table (dropdown 1–9, default 1), all on that set's AntennaSubunit chosen there too (dropdown 1–9, default 1), each with its own Unique ID, iuantBaseStationId and iuantSectorId, one radio for the whole set; created in phases and deleted in phases, final set clustered like Multi — tilt, iuantBaseStationId, iuantSectorId, userLabel in one set) — a sector can hold a Multi set and a Single set at the same time, each with its own antenna row, radio row and set block. The standalone delete rows carry the same Type choice.</p>
+  <footer class="copyright-footer">
+    <p>© 2026 Adeniran Adekoya. All rights reserved.</p>
+    <p>This tool is the intellectual property of Adeniran Adekoya. No part of it — its design, code, text, graphics or output — may be copied, reproduced, redistributed, resold, reverse-engineered, or used to create derivative works without prior written permission from the author. Unauthorised use violates applicable copyright law and will be pursued.</p>
+    <p>Contact: <a href="mailto:adekoyaxadeniran@gmail.com">adekoyaxadeniran@gmail.com</a></p>
+  </footer>
 </div>
 <datalist id="dlAunit"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option><option value="8"></option><option value="9"></option></datalist>
 <datalist id="dlAsu"><option value="R1"></option><option value="R2"></option><option value="R3"></option><option value="R4"></option><option value="R5"></option><option value="R6"></option><option value="R7"></option><option value="R8"></option></datalist>
@@ -1700,10 +1709,10 @@ function addConfiguration(){
       '<div class="set-legend out-legend" style="margin-top:8px"></div>' +
       '<div class="out-grid">' +
         '<div><div class="out-head"><span class="out-label">Create script (cmedit)</span><span class="out-badges out-badges-create"></span></div>' +
-          '<textarea class="script out-create" readonly placeholder="Press Generate CLI — create script for all sectors in this configuration."></textarea>' +
+          '<textarea class="script out-create" wrap="off" readonly placeholder="Press Generate CLI — create script for all sectors in this configuration."></textarea>' +
           '<div class="out-actions"><button type="button" class="btn small copy-create">Copy create</button><button type="button" class="btn small dl-create">Download .txt</button></div></div>' +
         '<div><div class="out-head"><span class="out-label">Delete script (cmedit)</span><span class="out-badges out-badges-delete"></span></div>' +
-          '<textarea class="script out-delete" readonly placeholder="Press Generate CLI — delete script for all sectors in this configuration."></textarea>' +
+          '<textarea class="script out-delete" wrap="off" readonly placeholder="Press Generate CLI — delete script for all sectors in this configuration."></textarea>' +
           '<div class="out-actions"><button type="button" class="btn small copy-delete">Copy delete</button><button type="button" class="btn small dl-delete">Download .txt</button></div></div>' +
       '</div>' +
     '</div>';
@@ -2824,7 +2833,7 @@ function delConfigHTML(isFirst){
     '<div class="checks sa-checks" role="alert"></div>' +
     '<div style="margin-top:6px">' +
       '<div class="out-head"><span class="out-label">Delete script — standalone (cmedit)</span><span class="out-badges sa-badges"></span></div>' +
-      '<textarea class="script sa-out" readonly placeholder="Add the sectors / near units to delete above, then press Generate delete script. One script covers all rows."></textarea>' +
+      '<textarea class="script sa-out" wrap="off" readonly placeholder="Add the sectors / near units to delete above, then press Generate delete script. One script covers all rows."></textarea>' +
       '<div class="out-actions"><button type="button" class="btn small sa-copy">Copy delete</button><button type="button" class="btn small sa-dl">Download .txt</button></div>' +
     '</div>' +
   '</div>';
